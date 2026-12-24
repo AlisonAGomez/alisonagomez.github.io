@@ -4,11 +4,11 @@
     "title": "Sinalyx",
     "subtitle": "Análise de logs de firewall pfSense com pipeline de detecção, API e dashboard operacional.",
     "category": "Segurança defensiva / Análise de logs",
-    "status": "Em desenvolvimento",
+    "status": "Código do TCC publicado",
     "date": "2026",
     "benefit": "Transforma logs brutos em janelas analisáveis para apoiar triagem e investigação técnica.",
-    "summary": "Projeto autoral e TCC com parser de logs pfSense, engenharia de features, modelos de detecção, heurística, ensemble, decision engine, API FastAPI, PostgreSQL e dashboard Vue 3.",
-    "role": "Autor do projeto, responsável pelo pipeline de dados, modelos, API, persistência, documentação e integração com o dashboard.",
+    "summary": "Projeto acadêmico em equipe com parser de logs pfSense, engenharia de features, modelos de detecção, heurística, ensemble, decision engine, API FastAPI, PostgreSQL e dashboard Vue 3.",
+    "role": "Coautor do TCC desenvolvido em equipe.",
     "tags": [
       "Python",
       "FastAPI",
@@ -19,7 +19,7 @@
     ],
     "repository": "https://github.com/AlisonAGomez/sinalyx",
     "repositoryLabel": "Ver no GitHub",
-    "documentation": "",
+    "documentation": "assets/docs/sinalyx/tcc.pdf",
     "preview": "assets/img/cases/sinalyx/dashboard-desktop.png",
     "gallery": [
       {
@@ -54,7 +54,7 @@
         "Persistir histórico e oferecer uma interface de consulta para o processo de triagem."
       ],
       "implemented": [
-        "Coleta SSH/SFTP e processamento incremental do filter.log do pfSense.",
+        "Importação e processamento de logs do pfSense; coleta contínua ainda não oficialmente concluída.",
         "Parser canônico, validação e engenharia de features por janela.",
         "Isolation Forest, autoencoder, heurística, ensemble e decision engine.",
         "API FastAPI com autenticação, serviços, schemas e endpoints operacionais.",
@@ -84,14 +84,15 @@
         "Dashboard Vue"
       ],
       "security": [
-        "Logs reais, datasets, modelos treinados, dumps, arquivos .env e artefatos de execução ficam fora do Git.",
+        "Logs reais, conjuntos de dados, modelos treinados, dumps de memória, arquivos .env e arquivos gerados durante a execução não são publicados no GitHub.",
         "Uploads da API são restritos a arquivos .log e a paginação possui limites.",
         "CORS, contas administrativas e segredos JWT são configuráveis por ambiente."
       ],
       "results": [
         "Pipeline reproduzível desde o log bruto até a visualização operacional.",
         "Separação clara entre análise, persistência, API e apresentação.",
-        "Documentação das decisões, experimentos que não foram promovidos e limitações atuais."
+        "Documentação das decisões, experimentos que não foram promovidos e limitações atuais.",
+        "Testes em laboratório com 355 janelas: precisão de 99,48%, recall de 91,43% e F1-score de 95,29%. O desempenho em outros ambientes ainda não foi comprovado."
       ],
       "limitations": [
         "Não substitui análise humana nem um SIEM de produção.",
