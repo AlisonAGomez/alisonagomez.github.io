@@ -22,3 +22,7 @@ node --check site.js
 O CSS da V4 está em `v4.css`. O arquivo `style.css` da versão anterior continua disponível para as páginas históricas de estudos de caso, que permanecem acessíveis.
 
 Conteúdos técnicos anteriores são mantidos como registro histórico e não substituem a atualização das páginas atuais. Não publicar credenciais, dados reais de clientes nem evidências sem revisão.
+
+## Atualização de conteúdo — dezembro de 2026
+
+Quatro estudos DFIR anonimizados no catálogo V4 e documentação acadêmica do Sinalyx. Os relatórios distinguem achados, hipóteses e limitações.

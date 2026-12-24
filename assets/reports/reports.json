@@ -1,137 +1,174 @@
 [
   {
-    "id": "extensao-maliciosa-chrome",
-    "title": "Resposta a Incidente: Extensão Maliciosa no Google Chrome",
-    "subtitle": "Investigação de browser hijacker com reinfecção por política do Chrome em endpoint Windows.",
-    "type": "Resposta a incidente / Segurança de endpoint",
-    "severity": "Alta / Crítica",
-    "date": "2026-05-26",
-    "status": "Relatório técnico sanitizado",
-    "summary": "Investigação de uma extensão maliciosa que se apresentava como Receita Federal, retornava após remoção manual e mantinha foco em bancos, webmail, cookies, inputs e sessão do navegador.",
-    "readTime": "16 páginas",
+    "id": "windows-server",
+    "title": "Windows Server Compromise",
+    "subtitle": "Investigação de webshells ASP.NET e mineração não autorizada em Windows Server.",
+    "type": "Resposta a incidente / DFIR",
+    "severity": "Crítica (P1)",
+    "date": "2026-12-16",
+    "status": "Resolvido no escopo de infraestrutura",
+    "summary": "Investigação de webshells ASP.NET e mineração não autorizada em Windows Server.",
+    "readTime": "5 páginas",
     "tags": [
-      "Incident Response",
-      "Chrome",
-      "Browser Hijacker",
-      "Chrome Policy",
+      "PowerShell",
+      "IIS",
+      "DFIR",
+      "Cryptojacking"
+    ],
+    "pdf": "assets/reports/windows-server/relatorio.pdf",
+    "preview": "assets/reports/windows-server/preview.png",
+    "gallery": [
+      {
+        "src": "assets/reports/windows-server/preview.png",
+        "alt": "Capa do relatório",
+        "title": "Capa",
+        "description": "Relatório anonimizado"
+      }
+    ],
+    "details": {
+      "overview": "Investigação de webshells ASP.NET e mineração não autorizada em Windows Server.",
+      "findings": [
+        "Três mineradores e três webshells identificados; 31 logs IIS preservados."
+      ],
+      "methodology": [
+        "Correlação de processos, identidades, hashes e 378 requisições HTTP."
+      ],
+      "eradication": [
+        "Quarentena, restrição do IIS e bloqueios de firewall conduzidos pelo autor; reconstrução da VM pelo supervisor e desenvolvedor externo."
+      ],
+      "limitations": [
+        "A exposição externa do IIS pela porta TCP 8081 foi identificada como o canal de acesso às webshells. A vulnerabilidade específica explorada na aplicação e a correção definitiva do código não foram confirmadas."
+      ]
+    },
+    "detailUrl": "projetos/dfir-windows-server.html"
+  },
+  {
+    "id": "xworm-rat",
+    "title": "XWorm RAT",
+    "subtitle": "Investigação de comprometimento persistente por Remote Access Trojan.",
+    "type": "Resposta a incidente / DFIR",
+    "severity": "Crítica",
+    "date": "2026-09-01",
+    "status": "Incidente resolvido",
+    "summary": "Investigação de comprometimento persistente por Remote Access Trojan.",
+    "readTime": "9 páginas",
+    "tags": [
+      "DFIR",
       "Windows",
-      "MITRE ATT&CK"
+      "Threat Hunting",
+      "Malware"
+    ],
+    "pdf": "assets/reports/xworm-rat/relatorio.pdf",
+    "preview": "assets/reports/xworm-rat/preview.png",
+    "gallery": [
+      {
+        "src": "assets/reports/xworm-rat/preview.png",
+        "alt": "Capa do relatório",
+        "title": "Capa",
+        "description": "Relatório anonimizado"
+      }
+    ],
+    "details": {
+      "overview": "Investigação de comprometimento persistente por Remote Access Trojan.",
+      "findings": [
+        "Janela mínima de exposição de 134 dias; quatro processos suspeitos e duas cadeias de persistência."
+      ],
+      "methodology": [
+        "Análise de logs do Microsoft Defender e PowerShell, registros de execução de programas, Registro do Windows e conexões TCP."
+      ],
+      "eradication": [
+        "Reconstrução do endpoint, varredura do servidor de arquivos e regularização da proteção Kaspersky."
+      ],
+      "limitations": [
+        "Instalador não oficial como provável vetor; técnica exata de injeção não demonstrada por dump de memória."
+      ]
+    },
+    "detailUrl": "projetos/dfir-xworm-rat.html"
+  },
+  {
+    "id": "endpoint-email-security",
+    "title": "Endpoint & Email Security",
+    "subtitle": "Investigação de malware e comprometimento de credenciais de e-mail corporativo.",
+    "type": "Resposta a incidente / DFIR",
+    "severity": "Alta",
+    "date": "2026-08-05",
+    "status": "Incidente resolvido",
+    "summary": "Investigação de malware e comprometimento de credenciais de e-mail corporativo.",
+    "readTime": "5 páginas",
+    "tags": [
+      "DFIR",
+      "Email Security",
+      "Windows",
+      "ESET"
+    ],
+    "pdf": "assets/reports/endpoint-email-security/relatorio.pdf",
+    "preview": "assets/reports/endpoint-email-security/preview.png",
+    "gallery": [
+      {
+        "src": "assets/reports/endpoint-email-security/preview.png",
+        "alt": "Capa do relatório",
+        "title": "Capa",
+        "description": "Relatório anonimizado"
+      }
+    ],
+    "details": {
+      "overview": "Investigação de malware e comprometimento de credenciais de e-mail corporativo.",
+      "findings": [
+        "Sete objetos em quarentena; 498 arquivos inventariados, 153 priorizados."
+      ],
+      "methodology": [
+        "Análise de cabeçalhos, histórico Defender e mecanismos de persistência."
+      ],
+      "eradication": [
+        "Login não reconhecido identificado posteriormente; senha alterada, sessões revogadas e computador formatado."
+      ],
+      "limitations": [
+        "Os envios indevidos foram interrompidos após a recuperação da conta e a formatação do computador. Não foi possível confirmar se os arquivos maliciosos identificados foram responsáveis pelo roubo da senha."
+      ]
+    },
+    "detailUrl": "projetos/dfir-endpoint-email-security.html"
+  },
+  {
+    "id": "extensao-maliciosa-chrome",
+    "title": "Browser Hijacker / Banking Trojan",
+    "subtitle": "Investigação de extensão maliciosa reinstalada por política de gerenciamento do Chrome.",
+    "type": "Resposta a incidente / DFIR",
+    "severity": "Alta a crítica",
+    "date": "2026-05-26",
+    "status": "Incidente resolvido",
+    "summary": "Investigação de extensão maliciosa reinstalada por política de gerenciamento do Chrome.",
+    "readTime": "4 páginas",
+    "tags": [
+      "DFIR",
+      "Chrome",
+      "Browser Security",
+      "PowerShell"
     ],
     "pdf": "assets/reports/extensao-maliciosa-chrome/relatorio.pdf",
     "preview": "assets/reports/extensao-maliciosa-chrome/preview.png",
     "gallery": [
       {
         "src": "assets/reports/extensao-maliciosa-chrome/preview.png",
-        "alt": "Capa do relatório de resposta a incidente com extensão maliciosa no Chrome",
-        "title": "Capa do relatório",
-        "description": "Documento sanitizado para portfólio profissional."
-      },
-      {
-        "src": "assets/reports/extensao-maliciosa-chrome/resumo-executivo.png",
-        "alt": "Página de sumário executivo do relatório de incidente",
-        "title": "Sumário executivo",
-        "description": "Resumo do incidente, risco, confiança e escopo analisado."
-      },
-      {
-        "src": "assets/reports/extensao-maliciosa-chrome/achados-confirmados.png",
-        "alt": "Página de achados confirmados da investigação",
-        "title": "Achados confirmados",
-        "description": "Extensão, política de persistência e foco em bancos e webmail."
-      },
-      {
-        "src": "assets/reports/extensao-maliciosa-chrome/persistencia.png",
-        "alt": "Página que documenta o mecanismo de persistência da extensão",
-        "title": "Mecanismo de persistência",
-        "description": "Fluxo de reinfecção e causa raiz técnica confirmada."
+        "alt": "Capa do relatório",
+        "title": "Capa",
+        "description": "Relatório anonimizado"
       }
     ],
     "details": {
-      "overview": "Foi investigado um incidente em endpoint Windows envolvendo sequestro de navegador e reinstalação persistente de uma extensão maliciosa no Google Chrome. A extensão retornava após remoção manual quando o computador era reconectado à rede. A investigação confirmou persistência por Machine Level User Cloud Policy no perfil do Chrome.",
-      "highlights": [
-        "A extensão maliciosa retornava após remoção manual e reconexão à rede.",
-        "A causa técnica confirmada foi uma Machine Level User Cloud Policy contendo o ID da extensão e um update_url externo.",
-        "O código e as permissões observadas eram compatíveis com captura de cookies, storage, inputs, screenshots e interação com bancos e webmail."
-      ],
-      "symptoms": [
-        "Extensão exibida como Receita Federal no Google Chrome.",
-        "Retorno do artefato depois da remoção manual.",
-        "Reinfecção observada após reconexão controlada à rede.",
-        "Comportamento de navegador associado a risco de sessão e fraude."
-      ],
-      "risk": [
-        "Roubo de sessão, cookies e dados digitados.",
-        "Captura de tela e interferência em páginas de bancos e webmail.",
-        "Reinstalação da extensão enquanto a política permanecesse ativa.",
-        "Risco de fraude bancária e comprometimento de credenciais."
-      ],
-      "scope": [
-        "Endpoint Windows e perfil do Google Chrome afetado.",
-        "Chrome User Data, Secure Preferences, Extensions, Local Extension Settings e Policy.",
-        "Chaves de Registro relacionadas a políticas, extensões, Run/RunOnce, Winlogon e PreferenceMACs.",
-        "Artefatos selecionados, strings, hashes e relatórios de triagem, sem execução de amostras maliciosas."
+      "overview": "Investigação de extensão maliciosa reinstalada por política de gerenciamento do Chrome.",
+      "findings": [
+        "Persistência por Machine Level User Cloud Policy confirmada por comparação antes e depois da reconexão."
       ],
       "methodology": [
-        "Coleta controlada e preservação de pastas relevantes, evitando coleta indiscriminada de dados pessoais.",
-        "Cálculo de hashes e extração passiva de strings em artefatos selecionados.",
-        "Consulta de políticas do Chrome, Registro e estruturas do perfil do navegador.",
-        "Comparação entre o estado offline e o estado após reconexão à rede.",
-        "Separação entre evidências confirmadas, IOCs auxiliares, hipóteses e itens descartados."
-      ],
-      "findings": [
-        "Extensão maliciosa identificada com nome exibido Receita Federal e versão 11.0.0.",
-        "Machine Level User Cloud Policy continha o ID da extensão e o update_url externo.",
-        "Scripts e permissões apresentavam foco em bancos, webmail, cookies, storage, inputs e screenshots.",
-        "Consultas clássicas de ExtensionInstallForcelist no Registro não explicaram a origem da reinfecção."
-      ],
-      "persistence": [
-        "O Chrome lia a política persistida no perfil do usuário ao voltar à rede.",
-        "A política instruía a instalação ou atualização da extensão por um update_url externo.",
-        "A remoção manual da extensão não eliminava a política, permitindo o retorno do artefato.",
-        "O vetor inicial que configurou a política permaneceu não confirmado."
-      ],
-      "containment": [
-        "Isolar o endpoint da rede para interromper reinstalação e comunicação externa.",
-        "Bloquear uso do host para banco, webmail, certificado digital e troca de senhas.",
-        "Preservar perfil, extensão, políticas, hashes e artefatos antes da remoção.",
-        "Bloquear indicadores em DNS, proxy, firewall e EDR quando disponíveis.",
-        "Revogar sessões e tokens de contas utilizadas no endpoint afetado."
+        "Análise estática identificou capacidades de captura de entradas, cookies e telas."
       ],
       "eradication": [
-        "Encerrar processos do Chrome e preservar as evidências relevantes.",
-        "Remover a política, o perfil comprometido e a extensão de forma controlada.",
-        "Quarentenar artefatos auxiliares após preservação.",
-        "Executar varredura offline e considerar reinstalação limpa do Windows.",
-        "Trocar senhas em dispositivo limpo e revisar MFA."
-      ],
-      "validation": [
-        "Confirmar ausência da extensão em chrome://extensions.",
-        "Confirmar ausência da política maliciosa em chrome://policy e Chrome User Data.",
-        "Reconectar de forma controlada e verificar se não há reinstalação.",
-        "Monitorar DNS, proxy e EDR para novos acessos aos indicadores.",
-        "A investigação não declara o sistema confiável sem validação pós-limpeza ou reinstalação."
-      ],
-      "mitre": [
-        "T1176 - Browser Extensions: extensão maliciosa instalada e gerenciada no Chrome.",
-        "T1036 - Masquerading: uso do nome Receita Federal para parecer legítima.",
-        "T1113 - Screen Capture: captura de tela da aba ativa.",
-        "T1539 - Steal Web Session Cookie: acesso a cookies e sessão.",
-        "T1056 - Input Capture: scripts voltados à captura de entradas.",
-        "T1105 - Ingress Tool Transfer: evidência auxiliar de download de artefato.",
-        "T1053 - Scheduled Task/Job: tarefas investigadas e reclassificadas conforme relevância."
-      ],
-      "lessons": [
-        "Persistência de extensão nem sempre aparece no ExtensionInstallForcelist clássico do Registro.",
-        "Chrome User Data, Secure Preferences, Extension Settings e Machine Level User Cloud Policy devem integrar o playbook de investigação.",
-        "Remover somente a extensão não resolve quando uma política reinstala o artefato.",
-        "Comparar o estado antes e depois da reconexão pode revelar o mecanismo de reinfecção.",
-        "Relatos do usuário precisam ser separados de evidências confirmadas por arquivo, hash, política ou log."
+        "Remoção da política maliciosa e formatação integral do computador."
       ],
       "limitations": [
-        "Nenhuma amostra foi executada durante a análise assistida.",
-        "O vetor inicial que inseriu a política não foi preservado de forma conclusiva.",
-        "A remoção manual anterior alterou parte do estado antes da coleta final.",
-        "Sem validação pós-limpeza ou reinstalação, não é correto afirmar que o sistema voltou a ser confiável."
+        "Não foi possível identificar como a extensão foi instalada inicialmente. Não foram confirmados casos de fraude ou vazamento de dados. Não há registro de testes formais após a formatação."
       ]
-    }
+    },
+    "detailUrl": "projetos/dfir-extensao-maliciosa-chrome.html"
   }
 ]
