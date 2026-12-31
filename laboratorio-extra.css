@@ -49,3 +49,244 @@
 .lab-2026 .nav-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:1050px){.lab-overview{grid-template-columns:1fr 1fr}.lab-overview .zone-corp{grid-column:1/-1}.lab-2026 .lab-lead{grid-template-columns:1fr}.lab-proof-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.lab-overview,.lab-progress-grid,.lab-proof-grid,.lab-next{grid-template-columns:1fr}.lab-overview .zone-corp{grid-column:auto}.lab-quick{gap:6px}.lab-quick strong{font-size:23px}.lab-quick>div{padding:11px 8px}.lab-2026 .nav-cards{grid-template-columns:1fr}.lab-section-head{margin-top:47px}.lab-proof-grid pre{min-height:0}}
+
+/* CYBERLAB 2026 - TOPOLOGIA */
+
+.lab-topology {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 110px minmax(0,1fr);
+    gap: 18px;
+    align-items: center;
+    padding: 26px;
+    border: 1px solid #563143;
+    border-radius: 8px;
+    background: #100e15;
+}
+
+.lab-host {
+    min-width: 0;
+    align-self: stretch;
+    padding: 22px;
+    background: #19141d;
+    border: 1px solid #563143;
+    border-radius: 6px;
+}
+
+.lab-host h3 {
+    margin: 0 0 20px;
+    font-size: 22px;
+    color: #fff;
+    text-align: center;
+}
+
+.lab-layer {
+    position: relative;
+    padding: 14px 10px;
+    margin-bottom: 18px;
+    text-align: center;
+    background: #100e15;
+    border: 1px solid #57404e;
+    border-radius: 5px;
+    color: #f1e5eb;
+    font: 700 12px/1.5 Consolas, monospace;
+}
+
+.lab-layer::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 19px;
+    left: 50%;
+    top: 100%;
+    background: #875265;
+}
+
+.lab-gateway {
+    border-color: #50896f;
+    background: #14271f;
+    color: #a8ddc3;
+}
+
+.lab-host:last-child .lab-gateway {
+    border-style: dashed;
+    border-color: #a28a55;
+    background: #282219;
+    color: #e3ca94;
+}
+
+.lab-segments {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    padding-top: 6px;
+}
+
+.lab-segments span {
+    padding: 13px 6px;
+    border: 1px solid #654051;
+    border-radius: 4px;
+    background: #231720;
+    color: #f4c5d0;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font: 700 11px/1.5 Consolas, monospace;
+}
+
+.lab-host:last-child .lab-segments span {
+    border-style: dashed;
+    border-color: #796a79;
+    background: #211d27;
+}
+
+.lab-interconnect {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 5px;
+    border-top: 2px dashed #b79b63;
+    border-bottom: 2px dashed #b79b63;
+    color: #e3ca94;
+    text-align: center;
+}
+
+.lab-interconnect strong {
+    font: 700 15px Consolas, monospace;
+}
+
+.lab-interconnect small {
+    font-size: 11px;
+}
+
+.lab-isolated {
+    display: grid;
+    gap: 8px;
+    margin-top: 26px;
+    padding: 18px 12px;
+    background: #2b1520;
+    border: 1px dashed #d3677f;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.lab-isolated strong {
+    color: #ff9caf;
+    font: 700 13px Consolas, monospace;
+}
+
+.lab-isolated small,
+.lab-isolated span {
+    color: #cbb3bf;
+    font-size: 11px;
+}
+
+/* Inventario de hardware */
+
+.lab-progress-grid ul {
+    margin: 16px 0 0;
+    padding-left: 20px;
+    color: #d4c1cb;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.lab-progress-grid li::marker {
+    color: #f16b84;
+}
+
+/* Galeria de evidencias */
+
+.lab-gallery {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+.lab-gallery figure {
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    background: #161219;
+    border: 1px solid #563143;
+    border-radius: 6px;
+}
+
+.lab-gallery figure a {
+    display: block;
+    overflow: hidden;
+}
+
+.lab-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: contain;
+    background: #0d0d13;
+    transition: transform .25s ease;
+}
+
+.lab-gallery figure a:hover img {
+    transform: scale(1.025);
+}
+
+.lab-gallery figcaption {
+    padding: 15px;
+    color: #d4c1cb;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.lab-gallery figcaption strong {
+    display: block;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* Responsividade */
+
+@media (max-width: 950px) {
+    .lab-topology {
+        grid-template-columns: minmax(0,1fr);
+        padding: 18px;
+    }
+
+    .lab-interconnect {
+        justify-self: center;
+        min-width: 130px;
+    }
+
+    .lab-gallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .lab-topology {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .lab-host {
+        padding: 16px;
+    }
+
+    .lab-gallery {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lab-gallery img {
+        transition: none;
+    }
+}
+
+/* Exibir a galeria somente quando houver imagens */
+
+.lab-gallery:not(:has(figure)),
+.lab-section-head#evidencias:not(:has(+ .lab-gallery figure)) {
+    display: none;
+}

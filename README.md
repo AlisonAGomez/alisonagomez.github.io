@@ -26,3 +26,20 @@ Conteúdos técnicos anteriores são mantidos como registro histórico e não su
 ## Atualização de conteúdo — dezembro de 2026
 
 Quatro estudos DFIR anonimizados no catálogo V4 e documentação acadêmica do Sinalyx. Os relatórios distinguem achados, hipóteses e limitações.
+
+## CyberLab
+
+Laboratório de infraestrutura, redes e cibersegurança
+distribuído entre dois computadores, utilizando VMware
+Workstation, Proxmox VE, pfSense e sistemas Linux.
+
+O projeto contempla virtualização, segmentação de redes,
+Active Directory, segurança ofensiva, SOC, DFIR,
+análise de malware e engenharia de segurança.
+
+- [Apresentação do CyberLab](https://alisonagomez.github.io/laboratorio.html)
+- [Documentação técnica](labs/cyberlab/README.md)
+- [Arquitetura](labs/cyberlab/ARCHITECTURE.md)
+- [Inventário](labs/cyberlab/INVENTORY.md)
+- [Validações](labs/cyberlab/VALIDATION.md)
+- [Roadmap de desenvolvimento](labs/cyberlab/ROADMAP.md)
