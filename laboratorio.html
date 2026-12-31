@@ -11,58 +11,248 @@
 </div></details><a href="formacao.html">Formação</a><a href="contato.html">Contato</a></nav>
 <a class="top-status top-link" href="https://github.com/AlisonAGomez" rel="noopener noreferrer" target="_blank"><i></i> GITHUB ↗</a>
 </div></header><main id="conteudo">
-<section class="inner-hero dark-grid"><div class="shell"><div class="eyebrow"><span class="pip"></span>03 / LABORATÓRIO</div><div class="inner-hero-line"><div><h1>Laboratório técnico</h1><p>Um ambiente que estou montando no VMware para aprender redes, Windows Server, Active Directory, Linux e segurança na prática. Registro o que configurei, os problemas que encontrei e o que ainda falta validar.</p></div><span class="section-counter">VMWARE / ESTUDO</span></div></div></section>
-<section class="section section-dark lab-2026"><div class="shell">
-<div class="lab-lead"><div><span class="kicker">ESTADO DOCUMENTADO · NOVEMBRO 2026</span><h2>Estrutura real, não só uma lista de ferramentas.</h2><p>O ambiente tem VMs para infraestrutura corporativa, testes autorizados, monitoramento e análise de malware. Algumas configurações já foram testadas; outras fazem parte do planejamento. Minha prioridade atual no laboratório é estudar administração do Active Directory.</p></div><div class="lab-quick"><div><strong>08</strong><span>VMs registradas no laboratório</span></div><div><strong>01</strong><span>domínio AD criado e testado</span></div><div><strong>02</strong><span>VMs na rede de malware</span></div></div></div>
-<div class="lab-key"><span><i class="key-done"></i> Validado</span><span><i class="key-partial"></i> Parcial / conferir</span><span><i class="key-future"></i> Planejado</span></div>
-<div class="lab-overview">
-<article class="lab-zone zone-corp"><div class="lab-zone-head"><span>01 / LAB-CORP</span><strong>Rede corporativa</strong><small>Ambiente com pfSense, domínio e cliente Windows</small></div><div class="lab-zone-nodes"><div><b>FW01-PFSENSE</b><small>Gateway · DHCP · DNS externo</small><em>Rede em uso</em></div><div><b>DC01</b><small>Windows Server 2022 · AD DS · DNS</small><em>Validado</em></div><div><b>WIN11-VULN01</b><small>Windows 11 Pro · membro de corp.test</small><em>Validado</em></div><div><b>LINUX01</b><small>Serviços Linux e diagnóstico</small><em>Configuração a reconferir</em></div></div><p class="lab-zone-foot">DC01 e Windows 11 estão no mesmo segmento LAB-CORP. O cliente consulta o DNS do DC, enquanto o pfSense continua como gateway.</p></article>
-<article class="lab-zone zone-other"><div class="lab-zone-head"><span>02 / LAB-RED + LAB-SOC</span><strong>Testes e monitoramento</strong><small>Funções definidas, integrações ainda não certificadas</small></div><div class="lab-zone-nodes"><div><b>KALI01</b><small>Testes de rede e segurança somente em alvos autorizados</small><em>VM existente</em></div><div><b>WAZUH01</b><small>Telemetria, alertas e investigação</small><em>Integração pendente de validação</em></div></div><p class="lab-zone-foot">As redes LAB-RED e LAB-SOC aparecem aqui como organização-alvo. Não há evidência suficiente para afirmar toda a segmentação e a coleta de eventos concluídas.</p></article>
-<article class="lab-zone zone-malware"><div class="lab-zone-head"><span>03 / MALWARE-LAB</span><strong>Rede separada para análise</strong><small>LAN Segment exclusivo, sem gateway IPv4 nos testes</small></div><div class="lab-zone-nodes"><div><b>MALWARE01</b><small>Windows 11 · VM de análise descartável</small><em>Comunicação interna testada</em></div><div><b>REMNUX01</b><small>Linux de apoio · captura e análise</small><em>Comunicação interna testada</em></div></div><p class="lab-zone-foot">As VMs se comunicaram entre si e não apresentaram rota padrão IPv4. Ainda faltam verificação completa de isolamento, integrações host–guest e baseline de recuperação. Nenhuma execução de malware real está sendo afirmada.</p></article>
+<section class="inner-hero dark-grid">
+  <div class="shell">
+    <div class="eyebrow"><span class="pip"></span>03 / LABORATÓRIO</div>
+    <div class="inner-hero-line">
+      <div>
+        <h1>CyberLab</h1>
+        <p>Laboratório de infraestrutura, redes e cibersegurança voltado à implementação de ambientes corporativos, segurança ofensiva, operações defensivas e resposta a incidentes.</p>
+      </div>
+      <span class="section-counter">INFRA / RED / BLUE</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark lab-2026">
+<div class="shell">
+
+<div class="lab-lead">
+  <div>
+    <span class="kicker">CYBERLAB / DEZEMBRO 2026</span>
+    <h2>Infraestrutura e cibersegurança na prática.</h2>
+    <p>O CyberLab é um projeto pessoal de desenvolvimento técnico que integra virtualização, administração de sistemas, redes segmentadas, segurança ofensiva e operações de segurança. A arquitetura utiliza dois computadores com ambientes complementares, permitindo construir cenários de infraestrutura corporativa e investigar eventos de segurança.</p>
+  </div>
+  <div class="lab-quick">
+    <div><strong>02</strong><span>Hosts físicos</span></div>
+    <div><strong>05</strong><span>Segmentos no Proxmox</span></div>
+    <div><strong>19</strong><span>Fases de desenvolvimento</span></div>
+  </div>
 </div>
-<div class="lab-section-head"><span class="kicker">INVENTÁRIO</span><h2>Máquinas e função de cada uma</h2><p>O nome da VM não significa que todas as ferramentas ou funções já estejam implementadas.</p></div>
-<div class="lab-table-wrap"><table class="lab-inventory"><thead><tr><th>VM</th><th>Função</th><th>Situação demonstrada</th><th>Próximos estudos</th></tr></thead><tbody>
-<tr><td><strong>FW01-PFSENSE</strong></td><td>Firewall, gateway e DHCP</td><td>LAB-CORP com gateway/DHCP e resolução DNS via encaminhamento</td><td>Regras, NAT, logs e segmentação</td></tr>
-<tr><td><strong>DC01</strong></td><td>Windows Server 2022 / AD DS / DNS</td><td>Domínio corp.test, serviços NTDS/DNS, registros SRV e diagnóstico DNS testados</td><td>Identidades, grupos, GPO, auditoria e recuperação</td></tr>
-<tr><td><strong>WIN11-VULN01</strong></td><td>Cliente Windows 11 Pro</td><td>Ingressou em corp.test; autenticação CORP\Administrator validada</td><td>GPO, eventos e testes controlados</td></tr>
-<tr><td><strong>LINUX01</strong></td><td>Serviços Linux</td><td>VM registrada; baseline atual não verificada</td><td>Administração, logs, permissões e serviços</td></tr>
-<tr><td><strong>KALI01</strong></td><td>Máquina de testes autorizados</td><td>VM registrada; rede e ferramentas requerem nova validação</td><td>Red/Purple Team apenas quando o estudo exigir</td></tr>
-<tr><td><strong>WAZUH01</strong></td><td>Monitoramento e investigação</td><td>VM registrada; coleta de agentes/segmentação não certificadas</td><td>Telemetria e análise de alertas</td></tr>
-<tr><td><strong>MALWARE01</strong></td><td>Windows descartável para análise</td><td>Comunicação IPv4 com REMNUX01 confirmada na configuração testada</td><td>Isolamento completo, snapshot e análise controlada</td></tr>
-<tr><td><strong>REMNUX01</strong></td><td>Linux de apoio à análise</td><td>Comunicação IPv4 interna; IP foi configurado temporariamente</td><td>IP persistente, simulação de serviços e PCAP</td></tr>
-</tbody></table></div>
-<div class="lab-section-head"><span class="kicker">PRÁTICA REALIZADA</span><h2>O que já fiz no laboratório</h2></div>
+
+<div class="lab-section-head">
+  <span class="kicker">01 / INFRAESTRUTURA</span>
+  <h2>Ambiente físico</h2>
+</div>
+
 <div class="lab-progress-grid">
-<article><span>01 / ACTIVE DIRECTORY</span><h3>Primeiro domínio</h3><p>Configurei o DC01 com IP fixo, instalei AD DS e DNS, criei a floresta corp.test e validei os serviços. Criei OUs de usuários, computadores, servidores e grupos.</p><small>Configuração executada e verificada</small></article>
-<article><span>02 / WINDOWS 11</span><h3>Ingresso no domínio</h3><p>Configurei o DNS da estação para o DC01, validei a descoberta do domínio por registros SRV, ingressei a máquina e movi seu objeto para a OU Computadores.</p><small>Autenticação com conta do domínio verificada</small></article>
-<article><span>03 / DIAGNÓSTICO DE REDE</span><h3>Erros investigados</h3><p>Analisei endereço APIPA, renovação DHCP, falha de DNS externo e encaminhamento ao pfSense. Corrigi o caminho de resolução e retestei os nomes internos e externos.</p><small>Comandos, resultados e causa registrados</small></article>
-<article><span>04 / MALWARE-LAB</span><h3>Rede interna controlada</h3><p>Configurei endereços privados nas duas VMs, testei comunicação nos dois sentidos e verifiquei a ausência de rota padrão IPv4. Falta concluir a validação integral do isolamento.</p><small>Nenhuma amostra real executada como parte desta documentação</small></article>
+  <article>
+    <span>HOST 01 / INFRAESTRUTURA</span>
+    <h3>Desktop</h3>
+    <p>Responsável pela infraestrutura virtualizada, serviços corporativos, redes internas e ambientes de teste.</p>
+    <ul>
+      <li>Intel Core i5-2400</li>
+      <li>16 GB de memória RAM</li>
+      <li>SSD de 240 GB</li>
+      <li>HDD de 1 TB</li>
+      <li>Windows 11</li>
+      <li>VMware Workstation</li>
+      <li>Proxmox VE 9.3.1</li>
+    </ul>
+  </article>
+  <article>
+    <span>HOST 02 / OPERAÇÕES DE SEGURANÇA</span>
+    <h3>Lenovo LOQ</h3>
+    <p>Destinado aos estudos de segurança ofensiva, monitoramento, investigação digital e análise de malware.</p>
+    <ul>
+      <li>Intel Core i5-12450H</li>
+      <li>16 GB de memória DDR5</li>
+      <li>NVIDIA GeForce RTX 2050 — 4 GB</li>
+      <li>2 SSDs NVMe de 512 GB</li>
+      <li>VMware Workstation</li>
+    </ul>
+  </article>
 </div>
-<div class="lab-section-head" id="evidencias"><span class="kicker">REGISTROS DE VERIFICAÇÃO</span><h2>Resultados observados</h2><p>Trechos transcritos dos comandos executados nas VMs. São registros de laboratório, não capturas de ambientes de clientes.</p></div>
-<div class="lab-proof-grid">
-<figure><figcaption>DC01 / serviços e DNS</figcaption><pre>Get-Service NTDS,DNS
-Running  DNS   DNS Server
-Running  NTDS  Active Directory Domain Services
 
-dcdiag /test:dns
-DC01 passed test DNS
-corp.test passed test DNS</pre><p>O servidor passou nos testes de DNS e os serviços estavam ativos.</p></figure>
-<figure><figcaption>WIN11-VULN01 / domínio</figcaption><pre>systeminfo
-Domínio:          corp.test
-Servidor de Logon: \\DC01
-
-whoami
-corp\administrator</pre><p>Ingresso e uso de conta do domínio confirmados.</p></figure>
-<figure><figcaption>MALWARE-LAB / IPv4</figcaption><pre>MALWARE01   10.66.66.10/24
-REMNUX01   10.66.66.20/24
-
-Ping entre as VMs: resposta
-Rota padrão IPv4: ausente
-Saída IPv4 externa: sem rota</pre><p>Teste pontual de rede; não substitui auditoria de isolamento.</p></figure>
+<div class="lab-section-head">
+  <span class="kicker">02 / ARQUITETURA</span>
+  <h2>Topologia do CyberLab</h2>
+  <p>Arquitetura distribuída entre os ambientes de infraestrutura e operações de segurança.</p>
 </div>
-<div class="lab-callout"><strong>Documentação técnica</strong><p>Inventário, arquitetura, endereçamento utilizado nos testes, evidências e pendências estão reunidos no README do laboratório. A documentação é atualizada conforme as configurações são verificadas.</p><a href="https://github.com/AlisonAGomez/alisonagomez.github.io/blob/main/labs/vmware-security-lab/README.md" target="_blank" rel="noopener noreferrer">ABRIR DOCUMENTAÇÃO NO GITHUB ↗</a></div>
-<div class="lab-section-head"><span class="kicker">PLANEJAMENTO</span><h2>Próximas etapas, sem antecipar conclusões</h2></div>
-<div class="lab-next"><article><strong>01 · AD e administração</strong><p>Criar contas, grupos de segurança, testar GPOs e aprender a diagnosticar autenticação, DNS e permissões.</p></article><article><strong>02 · Compartilhamento e ACL</strong><p>Adicionar um servidor membro SRV01 quando necessário, configurar SMB/NTFS, herança e acesso efetivo. Depois comparar com Samba.</p></article><article><strong>03 · Segmentação e observabilidade</strong><p>Validar redes LAB-RED/LAB-SOC, integração com Wazuh, logs e comportamentos reproduzíveis.</p></article><article><strong>04 · Análise de malware</strong><p>Concluir isolamento de rede, integrações VMware e recuperação antes de qualquer análise dinâmica real.</p></article></div>
-<p class="lab-safety">Ambiente pessoal de treinamento. Não são publicados dados, capturas ou configurações de empresas atendidas no trabalho. Testes ofensivos restritos a máquinas próprias e ambientes autorizados. Máquinas disponíveis e ferramentas instaladas não são apresentadas como competências automaticamente dominadas.</p>
-<div class="section-top mini-heading"><div><span class="kicker">CONTINUAR EXPLORANDO</span><h2>Outros <span>projetos.</span></h2></div></div><div class="nav-cards"><a class="nav-card" href="hard-skills.html"><span class="nav-card-no">HARD SKILLS</span><h3>Tecnologias que estou estudando</h3><p>Ferramentas usadas em estudo, laboratório e trabalho, com distinção entre os contextos.</p><span class="mini-link">ABRIR PÁGINA ↗</span></a><a class="nav-card" href="projetos.html"><span class="nav-card-no">PROJETOS</span><h3>Projetos desenvolvidos</h3><p>Projetos de software, estudos e evidências técnicas documentadas.</p><span class="mini-link">ABRIR PÁGINA ↗</span></a></div>
-</div></section></main><footer class="footer"><div class="shell footer-inner"><a class="brand-lite" href="index.html">PORTFOLIO</a><p>Alison Guilherme de Almeida Gomez - 2026</p><a href="index.html">VOLTAR AO INÍCIO ↑</a></div></footer></body></html>
+
+<div class="lab-topology">
+  <div class="lab-host">
+    <h3>Desktop</h3>
+    <div class="lab-layer">Windows 11</div>
+    <div class="lab-layer">VMware Workstation</div>
+    <div class="lab-layer">Proxmox VE</div>
+    <div class="lab-layer lab-gateway">pfSense</div>
+    <div class="lab-segments">
+      <span>MGMT</span>
+      <span>AD</span>
+      <span>ENDPOINTS</span>
+      <span>LAB-VUL</span>
+      <span>DMZ</span>
+    </div>
+  </div>
+  <div class="lab-interconnect">
+    <strong>VPN</strong>
+    <small>Planejada</small>
+  </div>
+  <div class="lab-host">
+    <h3>Lenovo LOQ</h3>
+    <div class="lab-layer">VMware Workstation</div>
+    <div class="lab-layer lab-gateway">Gateway secundário — planejado</div>
+    <div class="lab-segments">
+      <span>REDTEAM</span>
+      <span>SOC</span>
+      <span>LINUX</span>
+    </div>
+    <div class="lab-isolated">
+      <strong>MALWARE-LAB</strong>
+      <small>Segmento independente — planejado</small>
+      <span>REMnux / FLARE-VM</span>
+    </div>
+  </div>
+</div>
+
+<div class="lab-section-head">
+  <span class="kicker">03 / VIRTUALIZAÇÃO</span>
+  <h2>Inventário de ambientes</h2>
+</div>
+
+<div class="lab-table-wrap">
+<table class="lab-inventory">
+<thead>
+<tr><th>Ambiente</th><th>Host</th><th>Finalidade</th><th>Situação</th></tr>
+</thead>
+<tbody>
+<tr><td>Proxmox VE</td><td>Desktop</td><td>Gerenciamento de VMs e containers</td><td>Instalado</td></tr>
+<tr><td>pfSense</td><td>Desktop</td><td>Firewall, roteamento, DHCP e DNS</td><td>Configurado</td></tr>
+<tr><td>Debian 13 — VM 900</td><td>Desktop</td><td>Validação de rede e serviços</td><td>Testado</td></tr>
+<tr><td>Debian 13 — VM 901</td><td>Desktop</td><td>Clone para cenários de teste</td><td>Em configuração</td></tr>
+<tr><td>Samba AD</td><td>Desktop</td><td>Identidades, domínio e políticas</td><td>Planejado</td></tr>
+<tr><td>Windows 11</td><td>Desktop</td><td>Endpoint corporativo</td><td>Planejado</td></tr>
+<tr><td>Metasploitable 2</td><td>Desktop</td><td>Avaliação de vulnerabilidades</td><td>Planejado</td></tr>
+<tr><td>DVWA / Juice Shop</td><td>Desktop</td><td>Segurança de aplicações web</td><td>Planejado</td></tr>
+<tr><td>Debian / Nginx</td><td>Desktop</td><td>Serviços Linux e DMZ</td><td>Planejado</td></tr>
+<tr><td>Kali Linux</td><td>Notebook</td><td>Segurança ofensiva</td><td>VM existente</td></tr>
+<tr><td>Ubuntu</td><td>Notebook</td><td>Administração Linux</td><td>VM existente</td></tr>
+<tr><td>Wazuh</td><td>Notebook</td><td>SIEM e monitoramento</td><td>Planejado</td></tr>
+<tr><td>Greenbone</td><td>Notebook</td><td>Gestão de vulnerabilidades</td><td>Planejado</td></tr>
+<tr><td>pfSense secundário</td><td>Notebook</td><td>Segmentação e integração VPN</td><td>Planejado</td></tr>
+<tr><td>REMnux</td><td>Notebook</td><td>Análise de malware</td><td>Planejado</td></tr>
+<tr><td>FLARE-VM</td><td>Notebook</td><td>Engenharia reversa e análise Windows</td><td>Planejado</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="lab-section-head">
+  <span class="kicker">04 / IMPLEMENTAÇÃO</span>
+  <h2>Atividades desenvolvidas</h2>
+</div>
+
+<div class="lab-progress-grid">
+  <article>
+    <span>VIRTUALIZAÇÃO</span>
+    <h3>Proxmox VE</h3>
+    <p>Instalação e atualização do hypervisor, configuração de virtualização aninhada, armazenamento virtual e criação de máquinas Debian.</p>
+  </article>
+  <article>
+    <span>NETWORKING</span>
+    <h3>Segmentação de rede</h3>
+    <p>Criação de cinco bridges internas destinadas ao gerenciamento, Active Directory, endpoints, aplicações vulneráveis e DMZ.</p>
+  </article>
+  <article>
+    <span>FIREWALL</span>
+    <h3>pfSense</h3>
+    <p>Configuração de interfaces, DHCP seletivo, DNSSEC, NTP, NAT, regras de firewall e restrições de acesso administrativo.</p>
+  </article>
+  <article>
+    <span>VALIDAÇÃO</span>
+    <h3>Testes de conectividade</h3>
+    <p>Testes positivos e negativos de comunicação IPv4 e IPv6 no segmento de gerenciamento, resolução DNS e sincronização de horário.</p>
+  </article>
+  <article>
+    <span>LINUX</span>
+    <h3>Administração de sistemas</h3>
+    <p>Configuração de máquinas Debian, diagnóstico de serviços, sincronização com Chrony e acesso remoto por SSH.</p>
+  </article>
+  <article>
+    <span>PROVISIONAMENTO</span>
+    <h3>Clonagem de máquinas</h3>
+    <p>Clonagem completa de uma VM Debian e individualização de hostname, machine-id, chaves SSH e identidade DHCP. Validação após reinicialização em andamento.</p>
+  </article>
+</div>
+
+<div class="lab-section-head">
+  <span class="kicker">05 / DESENVOLVIMENTO TÉCNICO</span>
+  <h2>Trilhas de estudo</h2>
+</div>
+
+<div class="lab-progress-grid">
+  <article>
+    <span>INFRASTRUCTURE</span>
+    <h3>Infraestrutura e redes</h3>
+    <p>VMware, Proxmox, KVM, LXC, TCP/IP, DNS, DHCP, NAT, VPN, Linux, Windows, Samba AD e hardening.</p>
+  </article>
+  <article>
+    <span>RED TEAM</span>
+    <h3>Segurança ofensiva</h3>
+    <p>Reconhecimento, pentest de redes, aplicações web, APIs, Active Directory, Kali Linux, Nmap e Burp Suite.</p>
+  </article>
+  <article>
+    <span>BLUE TEAM</span>
+    <h3>Operações de segurança</h3>
+    <p>SOC, SIEM, Wazuh, Sysmon, Suricata, Zeek, Threat Hunting, Sigma e MITRE ATT&amp;CK.</p>
+  </article>
+  <article>
+    <span>DFIR</span>
+    <h3>Investigação e resposta a incidentes</h3>
+    <p>Coleta de evidências, análise de logs, perícia digital, Velociraptor, Autopsy e Volatility.</p>
+  </article>
+  <article>
+    <span>MALWARE ANALYSIS</span>
+    <h3>Análise de malware</h3>
+    <p>Análise estática e dinâmica, engenharia reversa, REMnux, FLARE-VM, Ghidra e YARA.</p>
+  </article>
+  <article>
+    <span>SECURITY ENGINEERING</span>
+    <h3>Engenharia de segurança</h3>
+    <p>Gestão de vulnerabilidades, Purple Team, Threat Intelligence, SOAR, DevSecOps, Docker, Trivy e Semgrep.</p>
+  </article>
+</div>
+
+<div class="lab-section-head">
+  <span class="kicker">06 / ROADMAP</span>
+  <h2>Próximas implementações</h2>
+</div>
+
+<div class="lab-next">
+  <article><strong>01 · Infraestrutura</strong><p>Concluir provisionamento, testes entre segmentos, backups e recuperação.</p></article>
+  <article><strong>02 · Ambiente corporativo</strong><p>Implementar Samba AD, endpoints, serviços Linux e políticas de acesso.</p></article>
+  <article><strong>03 · Integração dos hosts</strong><p>Configurar o gateway secundário e a VPN entre os ambientes.</p></article>
+  <article><strong>04 · Segurança ofensiva</strong><p>Implantar alvos vulneráveis e desenvolver cenários de avaliação de segurança.</p></article>
+  <article><strong>05 · Operações defensivas</strong><p>Implementar SIEM, sensores, coleta de eventos, detecção e investigação.</p></article>
+  <article><strong>06 · Análise e integração</strong><p>Construir o ambiente de malware, validar seu isolamento e desenvolver exercícios integrados de segurança.</p></article>
+</div>
+
+<div class="lab-section-head" id="evidencias">
+  <span class="kicker">07 / GALERIA</span>
+  <h2>Registros do laboratório</h2>
+</div>
+
+<div class="lab-gallery">
+  <!-- CYBERLAB-GALLERY-START -->
+  <!-- CYBERLAB-GALLERY-END -->
+</div>
+
+<div class="lab-callout">
+  <strong>Documentação técnica do CyberLab</strong>
+  <p>Arquitetura, inventário, segmentação de rede, implementações, validações e planejamento do projeto.</p>
+  <a href="https://github.com/AlisonAGomez/alisonagomez.github.io/tree/main/labs/cyberlab" target="_blank" rel="noopener noreferrer">ACESSAR DOCUMENTAÇÃO NO GITHUB</a>
+</div>
+
+</div>
+</section>
+</main><footer class="footer"><div class="shell footer-inner"><a class="brand-lite" href="index.html">PORTFOLIO</a><p>Alison Guilherme de Almeida Gomez - 2026</p><a href="index.html">VOLTAR AO INÍCIO ↑</a></div></footer></body></html>
